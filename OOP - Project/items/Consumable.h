@@ -1,6 +1,7 @@
 #pragma once
 #include "Item.h"
 #include "DamageTypeAndEffects.h"
+
 class Consumable: public Item
 {
 public:

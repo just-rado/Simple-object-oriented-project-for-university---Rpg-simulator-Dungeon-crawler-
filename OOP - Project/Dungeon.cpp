@@ -48,8 +48,8 @@ void Dungeon::writeDataToFile(std::ofstream& write)const
 	writeString(write, this->name);
 
 	write.write(reinterpret_cast<const char*>(&this->level), sizeof(level));
-
-	uint32_t numberOfRooms = this->rooms.size();
+	
+	uint32_t numberOfRooms = this->rooms.size() - currentRoom;
 	write.write(reinterpret_cast<const char*>(&numberOfRooms), sizeof(numberOfRooms));
 
 	for (size_t i = currentRoom; i < numberOfRooms; ++i)
