@@ -18,6 +18,90 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="characters\Character.h" />
+    <ClInclude Include="characters\CharacterStats.h" />
+    <ClInclude Include="characters\DamageTypeAndEffects.h" />
+    <ClInclude Include="characters\enemies\Enemy.h" />
+    <ClInclude Include="characters\enemies\Skeleton.h" />
+    <ClInclude Include="characters\enemies\Werewolf.h" />
+    <ClInclude Include="characters\heroes\Battle.h" />
+    <ClInclude Include="characters\heroes\Classes.h" />
+    <ClInclude Include="characters\heroes\Healer.h" />
+    <ClInclude Include="characters\heroes\Hero.h" />
+    <ClInclude Include="characters\heroes\Information.h" />
+    <ClInclude Include="characters\heroes\Mage.h" />
+    <ClInclude Include="characters\heroes\Paladin.h" />
+    <ClInclude Include="characters\heroes\Warrior.h" />
+    <ClInclude Include="Dungeon.h" />
+    <ClInclude Include="factories\EnemyFactory.h" />
+    <ClInclude Include="factories\HeroFactory.h" />
+    <ClInclude Include="factories\ItemFactory.h" />
+    <ClInclude Include="factories\SpellFactory.h" />
+    <ClInclude Include="helpers\SafeInputReading.h" />
+    <ClInclude Include="helpers\StringFunctionsForFiles.h" />
+    <ClInclude Include="helpers\StringHelpers.h" />
+    <ClInclude Include="items\Armor.h" />
+    <ClInclude Include="items\Consumable.h" />
+    <ClInclude Include="items\Item.h" />
+    <ClInclude Include="items\Relic.h" />
+    <ClInclude Include="items\Scroll.h" />
+    <ClInclude Include="items\Weapon.h" />
+    <ClInclude Include="Room.h" />
+    <ClInclude Include="spells\CleanseSpell.h" />
+    <ClInclude Include="spells\DamageSpell.h" />
+    <ClInclude Include="spells\HealSpell.h" />
+    <ClInclude Include="spells\Spell.h" />
+    <ClInclude Include="states\DungeonState.h" />
+    <ClInclude Include="states\GameSelectState.h" />
+    <ClInclude Include="states\GameState.h" />
+    <ClInclude Include="states\HeroesState.h" />
+    <ClInclude Include="states\HeroManagerState.h" />
+    <ClInclude Include="states\LoginState.h" />
+    <ClInclude Include="states\RegisterState.h" />
+    <ClInclude Include="states\StateOnStart.h" />
+    <ClInclude Include="states\SystemState.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="characters\Character.cpp" />
+    <ClCompile Include="characters\enemies\Enemy.cpp" />
+    <ClCompile Include="characters\enemies\Skeleton.cpp" />
+    <ClCompile Include="characters\enemies\Werewolf.cpp" />
+    <ClCompile Include="characters\heroes\Battle.cpp" />
+    <ClCompile Include="characters\heroes\Classes.cpp" />
+    <ClCompile Include="characters\heroes\Healer.cpp" />
+    <ClCompile Include="characters\heroes\Hero.cpp" />
+    <ClCompile Include="characters\heroes\Information.cpp" />
+    <ClCompile Include="characters\heroes\Mage.cpp" />
+    <ClCompile Include="characters\heroes\Paladin.cpp" />
+    <ClCompile Include="characters\heroes\Warrior.cpp" />
+    <ClCompile Include="Dungeon.cpp" />
+    <ClCompile Include="factories\EnemyFactory.cpp" />
+    <ClCompile Include="factories\HeroFactory.cpp" />
+    <ClCompile Include="factories\ItemFactory.cpp" />
+    <ClCompile Include="factories\SpellFactory.cpp" />
+    <ClCompile Include="items\Armor.cpp" />
+    <ClCompile Include="items\Consumable.cpp" />
+    <ClCompile Include="items\Item.cpp" />
+    <ClCompile Include="items\Relic.cpp" />
+    <ClCompile Include="items\Scroll.cpp" />
+    <ClCompile Include="items\Weapon.cpp" />
+    <ClCompile Include="Room.cpp" />
+    <ClCompile Include="spells\CleanseSpell.cpp" />
+    <ClCompile Include="spells\DamageSpell.cpp" />
+    <ClCompile Include="spells\HealSpell.cpp" />
+    <ClCompile Include="spells\Spell.cpp" />
+    <ClCompile Include="states\DungeonState.cpp" />
+    <ClCompile Include="states\GameSelectState.cpp" />
+    <ClCompile Include="states\GameState.cpp" />
+    <ClCompile Include="states\HeroesState.cpp" />
+    <ClCompile Include="states\HeroManagerState.cpp" />
+    <ClCompile Include="states\LoginState.cpp" />
+    <ClCompile Include="states\RegisterState.cpp" />
+    <ClCompile Include="states\StateOnStart.cpp" />
+    <ClCompile Include="states\SystemState.cpp" />
+    <ClCompile Include="test.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -102,6 +186,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)items;$(ProjectDir)characters;$(ProjectDir)helpers;$(ProjectDir)states;$(ProjectDir)allDungeons;$(ProjectDir)spells;$(ProjectDir)factories;$(ProjectDir)characters\enemies;$(ProjectDir)characters\heroes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -122,94 +207,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClInclude Include="Armor.h" />
-    <ClInclude Include="Battle.h" />
-    <ClInclude Include="Character.h" />
-    <ClInclude Include="CharacterStats.h" />
-    <ClInclude Include="Classes.h" />
-    <ClInclude Include="CleanseSpell.h" />
-    <ClInclude Include="Consumable.h" />
-    <ClInclude Include="DamageSpell.h" />
-    <ClInclude Include="Dungeon.h" />
-    <ClInclude Include="DungeonState.h" />
-    <ClInclude Include="Enemy.h" />
-    <ClInclude Include="EnemyFactory.h" />
-    <ClInclude Include="Game.h" />
-    <ClInclude Include="GameSelectState.h" />
-    <ClInclude Include="GameState.h" />
-    <ClInclude Include="Healer.h" />
-    <ClInclude Include="HealSpell.h" />
-    <ClInclude Include="LoginState.h" />
-    <ClInclude Include="StringHelpers.h" />
-    <ClInclude Include="Hero.h" />
-    <ClInclude Include="HeroesState.h" />
-    <ClInclude Include="HeroFactory.h" />
-    <ClInclude Include="HeroManagerState.h" />
-    <ClInclude Include="Information.h" />
-    <ClInclude Include="Item.h" />
-    <ClInclude Include="ItemFactory.h" />
-    <ClInclude Include="Mage.h" />
-    <ClInclude Include="Paladin.h" />
-    <ClInclude Include="RegisterState.h" />
-    <ClInclude Include="Relic.h" />
-    <ClInclude Include="Room.h" />
-    <ClInclude Include="SafeInputReading.h" />
-    <ClInclude Include="Scroll.h" />
-    <ClInclude Include="Skeleton.h" />
-    <ClInclude Include="Spell.h" />
-    <ClInclude Include="DamageTypeAndEffects.h" />
-    <ClInclude Include="SpellFactory.h" />
-    <ClInclude Include="StateOnStart.h" />
-    <ClInclude Include="StringFunctionsForFiles.h" />
-    <ClInclude Include="System.h" />
-    <ClInclude Include="SystemState.h" />
-    <ClInclude Include="Warrior.h" />
-    <ClInclude Include="Weapon.h" />
-    <ClInclude Include="Werewolf.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="Armor.cpp" />
-    <ClCompile Include="Battle.cpp" />
-    <ClCompile Include="Character.cpp" />
-    <ClCompile Include="Classes.cpp" />
-    <ClCompile Include="CleanseSpell.cpp" />
-    <ClCompile Include="Consumable.cpp" />
-    <ClCompile Include="DamageSpell.cpp" />
-    <ClCompile Include="Dungeon.cpp" />
-    <ClCompile Include="DungeonState.cpp" />
-    <ClCompile Include="Enemy.cpp" />
-    <ClCompile Include="EnemyFactory.cpp" />
-    <ClCompile Include="Game.cpp" />
-    <ClCompile Include="GameSelectState.cpp" />
-    <ClCompile Include="GameState.cpp" />
-    <ClCompile Include="Healer.cpp" />
-    <ClCompile Include="HealSpell.cpp" />
-    <ClCompile Include="Hero.cpp" />
-    <ClCompile Include="HeroesState.cpp" />
-    <ClCompile Include="HeroFactory.cpp" />
-    <ClCompile Include="HeroManagerState.cpp" />
-    <ClCompile Include="Information.cpp" />
-    <ClCompile Include="Item.cpp" />
-    <ClCompile Include="ItemFactory.cpp" />
-    <ClCompile Include="LoginState.cpp" />
-    <ClCompile Include="Mage.cpp" />
-    <ClCompile Include="Paladin.cpp" />
-    <ClCompile Include="RegisterState.cpp" />
-    <ClCompile Include="Relic.cpp" />
-    <ClCompile Include="Room.cpp" />
-    <ClCompile Include="Scroll.cpp" />
-    <ClCompile Include="Skeleton.cpp" />
-    <ClCompile Include="Spell.cpp" />
-    <ClCompile Include="SpellFactory.cpp" />
-    <ClCompile Include="StateOnStart.cpp" />
-    <ClCompile Include="System.cpp" />
-    <ClCompile Include="SystemState.cpp" />
-    <ClCompile Include="test.cpp" />
-    <ClCompile Include="Warrior.cpp" />
-    <ClCompile Include="Weapon.cpp" />
-    <ClCompile Include="Werewolf.cpp" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

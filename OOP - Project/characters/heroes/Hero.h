@@ -1,6 +1,6 @@
 #pragma once
 #include "CharacterStats.h"
-#include "Character.h"
+#include "../Character.h"
 #include "Item.h"
 #include "Battle.h"
 #include "Enemy.h"

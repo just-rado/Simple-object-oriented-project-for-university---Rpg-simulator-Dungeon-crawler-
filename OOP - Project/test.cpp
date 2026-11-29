@@ -20,9 +20,7 @@
 #include "Scroll.h"
 #include "Consumable.h"
 #include "Room.h"
-#include "Game.h"
 #include "Dungeon.h"
-#include "System.h"
 #include "SystemState.h"
 #include "StateOnStart.h"
 #include <stack>
@@ -51,7 +49,6 @@ void createDungeonFile()
 
 int main()
 {
-	//createDungeonFile();
 	std::stack<SystemState*> stack;
 	SystemState* start = new StateOnStart();
 	stack.push(start);
