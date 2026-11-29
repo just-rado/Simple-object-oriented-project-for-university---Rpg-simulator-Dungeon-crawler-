@@ -128,6 +128,13 @@ Character& Character::operator=(const Character& other)
 	return *this;
 }
 
+void Character::printBasicInfo()const
+{
+	std::cout << "Name: " << this->name << "    Current level: " << this->currentLevel << '\n';
+	std::cout << "Health: " << this->mainStats.currentHP << '/' << this->maxHP << '\n';
+	std::cout << "Mana: " << this->mainStats.currentMP << '/' << this->maxMP << '\n';
+	
+}
 
 const CharacterStats& Character::getStats()const
 {
@@ -171,11 +178,11 @@ unsigned int Character::getGoldCoins()const
 	return this->goldCoinsOwned;
 }
 
-unsigned int Character::getMaxHP()const
+int Character::getMaxHP()const
 {
 	return this->maxHP;
 }
-unsigned int Character::getMaxMP()const
+int Character::getMaxMP()const
 {
 	return this->maxMP;
 }

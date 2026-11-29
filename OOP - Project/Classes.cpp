@@ -29,3 +29,11 @@ void printHeroClass(HeroClass heroClass)
 	}
 
 }
+
+void printClasses()
+{
+	std::cout << "0.WARRIOR\n";
+	std::cout << "1.MAGE\n";
+	std::cout << "2.HEALER\n";
+	std::cout << "3.PALADIN\n";
+}

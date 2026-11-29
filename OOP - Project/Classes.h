@@ -1,6 +1,6 @@
 #pragma once
 // keeps track of how many hero classes have been created
-enum  class HeroClass 
+enum class HeroClass 
 {
 	WARRIOR,
 	MAGE,
@@ -12,3 +12,5 @@ enum  class HeroClass
 size_t getAmountOfHeroClasses();
 
 void printHeroClass(HeroClass heroClass);
+
+void printClasses();

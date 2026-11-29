@@ -4,7 +4,9 @@
 #include "Relic.h"
 #include "Weapon.h"
 #include "Consumable.h"
-
+#include "ItemFactory.h"
+#include <iostream>
+#include "SafeInputReading.h"
 
 
 
@@ -79,34 +81,14 @@ void Hero::readItemsFromFile(std::ifstream& read, Item* items[], size_t size)
 
 			uint64_t ID = 0;
 			read.read(reinterpret_cast<char*>(&ID), sizeof(ID));
-
-			Item* item = nullptr;
 			
-			switch (type)
+			Item* item = ItemFactory::loadItemFromFile(read , type , ID);
+			
+			if (!item)
 			{
-			case TypeOfItem::WEAPON:
-				item = new Weapon(read, ID);
-				break;
-
-			case TypeOfItem::ARMOR:
-				item = new Armor(read, ID);
-				break;
-
-			case TypeOfItem::CONSUMABLE:
-				item = new Consumable(read, ID);
-				break;
-
-			case TypeOfItem::SCROLL:
-				item = new Scroll(read, ID);
-				break;
-
-			case TypeOfItem::RELIC:
-				item = new Relic(read, ID);
-				break;
-			default:
 				throw std::runtime_error("Unknown item type");
 			}
-
+				
 			items[i] = item;
 
 		}
@@ -197,10 +179,23 @@ Hero::~Hero()
 }
 
 
-
-int Hero::calculatePriority()const
+bool Hero::canTargetOtherHeroes()const
 {
-	return this->getHP();
+	return false;
+}
+
+size_t Hero::getCapacityForEquippedItems()
+{
+	return Hero::MAX_EQUIPPED_ITEMS;
+}
+size_t Hero::getCapacityForInventory()
+{
+	return Hero::CAPACITY_OF_INVENTORY;
+}
+
+bool Hero::mustBeAttacked()const
+{
+	return false;
 }
 
 bool Hero::addInformation(const Battle& battle, const CharacterStats& stats)
@@ -213,6 +208,94 @@ HeroClass Hero::getClass()const
 {
 	return this->heroClass;
 }
+
+bool Hero::printMore(size_t numberOfItemsPrinted)
+{
+	if (numberOfItemsPrinted % 10 != 0)
+	{
+		return true;
+	}
+
+	std::cout << "1.Show more\n";
+	std::cout << "2.Go back\n";
+	int command = 0;
+	if (readValidInt(1, 1, command))
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+void Hero::printEquippedItems()const
+{
+	for (size_t i = 0; i < MAX_EQUIPPED_ITEMS; ++i)
+	{
+		std::cout << i << "Slot\n";
+		if (this->equippedItems[i])
+		{
+			
+			this->equippedItems[i]->printInfo();
+		}
+		else
+		{
+			std::cout << "Empty\n";
+		}
+	}
+}
+void Hero::printItemsOfParticularType(TypeOfItem itemType)const
+{
+	std::cout << "Equipped item:\n";
+	size_t numberOfItemsPrinted = 0;
+	for (size_t i = 0; i < MAX_EQUIPPED_ITEMS; ++i)
+	{
+		if (this->equippedItems[i] && this->equippedItems[i]->getTypeOfItem() == itemType)
+		{
+			this->equippedItems[i]->printInfo();
+			std::cout << "\n\n";
+			++numberOfItemsPrinted; 
+		}
+	}
+
+	std::cout << "Item in invetory:\n";
+	for (size_t i = 0; i < CAPACITY_OF_INVENTORY; ++i)
+	{
+		if (this->inventory[i] && this->inventory[i]->getTypeOfItem() == itemType)
+		{
+			this->inventory[i]->printInfo();
+			std::cout << "\n\n";
+			++numberOfItemsPrinted;
+		}
+
+		if (!printMore(numberOfItemsPrinted))
+		{
+			break;
+		}
+		
+	}
+}
+void Hero::printItemsFromInventory()const
+{
+	size_t numberOfItemsPrinted = 0;
+	for (size_t i = 0; i < CAPACITY_OF_INVENTORY; ++i)
+	{
+		if (this->inventory[i])
+		{
+			this->inventory[i]->printInfo();
+			std::cout << "\n\n";
+			++numberOfItemsPrinted;
+		}
+		
+		if (!printMore(numberOfItemsPrinted))
+		{
+			break;
+		}
+
+	}
+}
+
 
 bool Hero::collectItem(Item*& item)
 {
@@ -476,7 +559,7 @@ bool Hero::attackEnemy(Enemy* enemy)
 	}
 	inflictDamage *= weaknessMultiplier;
 	
-	unsigned int def = enemy->calculateDefence();
+	int def = enemy->calculateDefence();
 	if (def != 0)
 	{
 		inflictDamage /= (def * protectionMultiplier);
@@ -512,9 +595,13 @@ const Item* Hero::getItemFromInvetoryAtIndex(size_t index)const
 	}
 	return nullptr;
 }
-const Item* Hero::getItemFromEquippedItems(TypeOfItem type)const
+const Item* Hero::getItemFromEquippedItems(size_t index)const
 {
-	return this->equippedItems[getItemSlotFor(type)];
+	if (index < MAX_EQUIPPED_ITEMS)
+	{
+		return this->equippedItems[index];
+	}
+	return nullptr;
 }
 
 

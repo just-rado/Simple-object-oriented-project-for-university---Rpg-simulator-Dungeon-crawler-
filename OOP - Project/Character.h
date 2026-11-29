@@ -46,6 +46,9 @@ public:
 	
 	virtual Character* clone()const = 0;
 
+	void printBasicInfo()const;
+	
+
 	const std::string& getName()const;
 	int getHP()const;
 	int getMP()const;
@@ -53,8 +56,8 @@ public:
 	int getINT()const;
 	int getAGI()const;
 	int getDEF()const;
-	unsigned int getMaxHP()const;
-	unsigned int getMaxMP()const;
+	int getMaxHP()const;
+	int getMaxMP()const;
 
 	const CharacterStats& getStats()const;
 
@@ -102,13 +105,15 @@ private:
 	TypeOfCharacter type;
 	std::string name;
 	CharacterStats mainStats;
-	unsigned int maxHP;
-	unsigned int maxMP;
+	int maxHP;
+	int maxMP;
 	float currentLevel;
 	unsigned int goldCoinsOwned;
 	std::vector<StatusEffect> statusEffects;
 
 	void removeStatusEffects();
 	void updateStatusEffects();
+
+
 };
 
