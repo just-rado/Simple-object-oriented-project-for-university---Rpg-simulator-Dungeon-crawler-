@@ -219,7 +219,8 @@ bool GameSelectState::createFileForGame(const std::string& nameOfGame)const
 		return false;
 	}
 
-	std::ifstream fileWithDungeons("dungeons", std::ios::binary);
+
+	std::ifstream fileWithDungeons("allDungeons/dungeons", std::ios::binary);
 	if (!fileWithDungeons.is_open())
 	{
 		newFile.close();

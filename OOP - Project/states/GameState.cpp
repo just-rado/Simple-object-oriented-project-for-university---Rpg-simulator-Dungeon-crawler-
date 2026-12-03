@@ -8,33 +8,6 @@
 #include "DungeonState.h"
 #include <stdexcept>
 
-//bool GameState::isHeroAlreadyLoaded(const std::string& name)const
-//{
-//	size_t size = this->loadedHeroes.size();
-//	for (size_t i = 0; i < size; ++i)
-//	{
-//		if (this->loadedHeroes[i]->getName() == name)
-//		{
-//			return true;
-//		}
-//	}
-//	return false;
-//}
-
-
-
-//Hero* GameState::getLoadedHero(const std::string& name)const
-//{
-//	size_t size = this->loadedHeroes.size();
-//	for (size_t i = 0; i < size; ++i)
-//	{
-//		if (this->loadedHeroes[i]->getName() == name)
-//		{
-//			return this->loadedHeroes[i];
-//		}
-//	}
-//	return nullptr;
-//}
 
 GameState::GameState(const std::string& nameOfGame)
 {
