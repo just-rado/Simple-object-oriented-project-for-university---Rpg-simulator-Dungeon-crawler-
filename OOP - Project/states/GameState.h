@@ -2,7 +2,7 @@
 #include "SystemState.h"
 #include <vector>
 #include <string>
-#include "Dungeon.h"
+#include "../Dungeon.h"
 class GameState : public SystemState
 {
 public:

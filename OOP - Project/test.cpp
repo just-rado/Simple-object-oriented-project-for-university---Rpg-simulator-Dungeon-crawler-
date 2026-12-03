@@ -71,65 +71,65 @@ int main()
 	//System system;
 	// first dungeon - depths
 
-	
-	/*std::string nameofroom("room2");
+	//
+	//std::string nameofroom("room2");
 
-	std::string nameofenemy1("skeli");
-	Enemy* one = new Skeleton(nameofenemy1);
+	//std::string nameofenemy1("skeli");
+	//Enemy* one = new Skeleton(nameofenemy1);
 
-	std::string nameofenemy2("propi");
-	Enemy* two = new Skeleton(nameofenemy2);
+	//std::string nameofenemy2("propi");
+	//Enemy* two = new Skeleton(nameofenemy2);
 
-	std::string nameofenemy3("bigbeast");
-	Enemy* three = new Werewolf(nameofenemy3);
+	//std::string nameofenemy3("bigbeast");
+	//Enemy* three = new Werewolf(nameofenemy3);
 
-	std::vector<Enemy*> enemies;
-	enemies.push_back(one);
-	enemies.push_back(two);
-	enemies.push_back(three);
+	//std::vector<Enemy*> enemies;
+	//enemies.push_back(one);
+	//enemies.push_back(two);
+	//enemies.push_back(three);
 
-	ItemData itemdata;
-	itemdata.name = "meh weapon";
-	itemdata.rarity = Rarity::LEGENDARY;
-	itemdata.costInGoldCoins = 100;
-	itemdata.weightInKg = 10;
-	itemdata.requiredLevel = 10;
-	itemdata.compatibleClasses.push_back(1);
+	//ItemData itemdata;
+	//itemdata.name = "meh weapon";
+	//itemdata.rarity = Rarity::LEGENDARY;
+	//itemdata.costInGoldCoins = 100;
+	//itemdata.weightInKg = 10;
+	//itemdata.requiredLevel = 10;
+	//itemdata.compatibleClasses.push_back(1);
 
-	AugmentationType type = AugmentationType::HOLY;
-	unsigned int dmgval = 1000;
-	unsigned int criticalchance = 100;
+	//AugmentationType type = AugmentationType::HOLY;
+	//unsigned int dmgval = 1000;
+	//unsigned int criticalchance = 100;
 
-	Item* first = new Weapon(itemdata, type, dmgval, criticalchance);
+	//Item* first = new Weapon(itemdata, type, dmgval, criticalchance);
 
-	std::vector<Item*> items;
-	items.push_back(first);
-
-
-	Room* room1 = new Room(nameofroom, enemies, items);
+	//std::vector<Item*> items;
+	//items.push_back(first);
 
 
-	delete one;
-	delete two;
-	delete three;
-	delete first;
+	//Room* room1 = new Room(nameofroom, enemies, items);
 
-	std::string dungeonname("depths");
 
-	Dungeon dungeon1(dungeonname, 1);
-	dungeon1.addRoomToDungeon(*room1);
+	//delete one;
+	//delete two;
+	//delete three;
+	//delete first;
 
-	std::ofstream file(dungeonname, std::ios::binary);
-	if (!file.is_open())
-	{
-		delete room1;
-		return 1;
-	}
-	
-	dungeon1.writeDataToFile(file);
+	//std::string dungeonname("depths");
 
-	file.close();
-	delete room1;*/
+	//Dungeon dungeon1(dungeonname, 1);
+	//dungeon1.addRoomToDungeon(*room1);
+
+	//std::ofstream file(dungeonname, std::ios::binary);
+	//if (!file.is_open())
+	//{
+	//	delete room1;
+	//	return 1;
+	//}
+	//
+	//dungeon1.writeDataToFile(file);
+
+	//file.close();
+	//delete room1;
 	
 
 	//std::ifstream heroFile("heroFile.bin", std::ios::binary);

@@ -1,6 +1,6 @@
 #pragma once
 #include "SystemState.h"
-#include "Dungeon.h"
+#include "../Dungeon.h"
 #include <string>
 #include <vector>
 #include "Hero.h"

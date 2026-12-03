@@ -364,7 +364,8 @@ void DungeonState::createRandomTurnOrder(std::vector<size_t>& indices , std::mt1
 
 Dungeon* DungeonState::loadDungeonData(const std::string& name)
 {
-	std::ifstream read(name, std::ios::binary);
+	std::string path = "allDungeons/" + name;
+	std::ifstream read(path, std::ios::binary);
 	if (!read.is_open())
 	{
 		return nullptr;
